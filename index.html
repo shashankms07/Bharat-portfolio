@@ -15,8 +15,8 @@
 
     <style>
         /* =========================
-   GLOBAL CSS
-========================= */
+           GLOBAL CSS
+        ========================== */
 
         * {
             margin: 0;
@@ -58,12 +58,11 @@
             position: relative;
             padding: 70px 0;
             overflow: hidden;
-            animation: fadeSection 1s ease;
         }
 
         /* =========================
-   GRID BACKGROUND
-========================= */
+           GRID BACKGROUND
+        ========================== */
 
         .grid-bg::before {
             content: "";
@@ -87,8 +86,8 @@
         }
 
         /* =========================
-   TOPBAR
-========================= */
+           TOPBAR
+        ========================== */
 
         .topbar {
             display: flex;
@@ -112,33 +111,17 @@
             border-radius: 50px;
             font-size: 12px;
             font-weight: 600;
-            transition: .4s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .contact-btn::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: #fff;
-            transform: translateX(-100%);
-            transition: .4s ease;
-            z-index: -1;
-        }
-
-        .contact-btn:hover::before {
-            transform: translateX(0);
+            transition: .3s;
         }
 
         .contact-btn:hover {
+            background: #fff;
             color: #000;
         }
 
         /* =========================
-   HERO
-========================= */
+           HERO
+        ========================== */
 
         .hero-title {
             font-size: 170px;
@@ -147,12 +130,11 @@
             text-transform: uppercase;
             letter-spacing: -8px;
             margin-bottom: 50px;
-            transition: .4s ease;
         }
 
         /* =========================
-   HERO INFO
-========================= */
+           HERO INFO
+        ========================== */
 
         .hero-info {
             display: grid;
@@ -163,11 +145,6 @@
 
         .info-box {
             text-align: center;
-            transition: .4s ease;
-        }
-
-        .info-box:hover {
-            transform: translateY(-8px);
         }
 
         .info-icon {
@@ -180,13 +157,12 @@
             align-items: center;
             justify-content: center;
             background: rgba(255, 255, 255, .03);
-            transition: .4s ease;
-            animation: floating 4s ease-in-out infinite;
+            transition: .3s;
         }
 
         .info-box:hover .info-icon {
+            transform: translateY(-5px);
             border-color: #fff;
-            background: rgba(255, 255, 255, .08);
         }
 
         .info-icon i {
@@ -210,39 +186,19 @@
         }
 
         /* =========================
-   HERO IMAGE
-========================= */
-
-        .hero-image {
-            position: relative;
-            overflow: hidden;
-            border-radius: 10px;
-        }
-
-        .hero-image::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top,
-                    rgba(0, 0, 0, .5),
-                    transparent 40%);
-        }
+           HERO IMAGE
+        ========================== */
 
         .hero-image img {
             width: 100%;
             height: 500px;
             object-fit: cover;
             border-radius: 8px;
-            transition: transform .6s ease;
-        }
-
-        .hero-image:hover img {
-            transform: scale(1.05);
         }
 
         /* =========================
-   SECTION LABEL
-========================= */
+           SECTION LABEL
+        ========================== */
 
         .section-label {
             text-align: center;
@@ -254,8 +210,8 @@
         }
 
         /* =========================
-   APPROACH
-========================= */
+           APPROACH
+        ========================== */
 
         .approach-title {
             text-align: center;
@@ -278,8 +234,8 @@
         }
 
         /* =========================
-   CARDS
-========================= */
+           CARDS
+        ========================== */
 
         .cards {
             display: grid;
@@ -292,15 +248,13 @@
             border: 1px solid rgba(255, 255, 255, .1);
             padding: 45px 30px;
             background: rgba(255, 255, 255, .02);
-            transition: .4s ease;
+            transition: .3s;
             text-align: center;
-            backdrop-filter: blur(10px);
         }
 
         .card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             border-color: rgba(255, 255, 255, .25);
-            box-shadow: 0 15px 35px rgba(255, 255, 255, .08);
         }
 
         /* IMAGE GROUP */
@@ -319,7 +273,7 @@
             object-fit: cover;
             border: 3px solid #000;
             margin-left: -12px;
-            transition: .4s ease;
+            transition: .3s;
         }
 
         .card-images img:first-child {
@@ -327,7 +281,7 @@
         }
 
         .card:hover .card-images img {
-            transform: translateY(-8px);
+            transform: translateY(-5px);
         }
 
         .card h3 {
@@ -343,8 +297,8 @@
         }
 
         /* =========================
-   BRAND SLIDER
-========================= */
+           BRAND SLIDER
+        ========================== */
 
         .brands-slider {
             width: 100%;
@@ -372,14 +326,6 @@
             background: rgba(255, 255, 255, .02);
             border-radius: 6px;
             flex-shrink: 0;
-            transition: .4s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .brand-box:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 255, 255, .4);
-            background: rgba(255, 255, 255, .06);
         }
 
         @keyframes brandScroll {
@@ -399,8 +345,8 @@
         }
 
         /* =========================
-   PORTFOLIO
-========================= */
+           PORTFOLIO
+        ========================== */
 
         .portfolio-top {
             display: flex;
@@ -432,23 +378,10 @@
             align-items: start;
         }
 
-        .portfolio-card {
-            transition: .4s ease;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-10px);
-        }
-
         .portfolio-card img {
             height: 320px;
             object-fit: cover;
             border-radius: 8px;
-            transition: .5s ease;
-        }
-
-        .portfolio-card:hover img {
-            transform: scale(1.04);
         }
 
         .portfolio-card.large {
@@ -482,50 +415,11 @@
         .arrow {
             font-size: 28px;
             font-weight: 300;
-            transition: .3s ease;
-        }
-
-        .portfolio-card:hover .arrow {
-            transform: rotate(45deg);
         }
 
         /* =========================
-   KEYFRAMES
-========================= */
-
-        @keyframes floating {
-
-            0% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-            100% {
-                transform: translateY(0px);
-            }
-
-        }
-
-        @keyframes fadeSection {
-
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        }
-
-        /* =========================
-   RESPONSIVE
-========================= */
+           RESPONSIVE
+        ========================== */
 
         @media(max-width:991px) {
 

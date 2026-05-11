@@ -487,6 +487,30 @@
             }
 
         }
+
+        /* =========================
+   MOBILE GRID FIX
+========================= */
+
+        @media (max-width: 768px) {
+
+            .grid-bg::before {
+                background-size: 70px 70px;
+                opacity: 0.25;
+            }
+
+            .grid-bg::after {
+                opacity: 0.05;
+            }
+
+            .hero-title,
+            .approach-title,
+            .portfolio-title {
+                position: relative;
+                z-index: 2;
+            }
+
+        }
     </style>
 
 </head>

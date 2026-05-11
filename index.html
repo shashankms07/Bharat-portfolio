@@ -3,12 +3,21 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-    <title>Bharat | Senior Visual Designer — Animated Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREYO Portfolio</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
     <style>
+        /* =========================
+   GLOBAL CSS
+========================= */
+
         * {
             margin: 0;
             padding: 0;
@@ -20,1030 +29,851 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
-            background: #010101;
-            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
             overflow-x: hidden;
         }
 
-        /* Loading Screen Animation */
-        .loader-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
+        img {
             width: 100%;
-            height: 100%;
-            background: #010101;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            display: block;
         }
 
-        .loader {
-            text-align: center;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
-        .loader-circle {
-            width: 60px;
-            height: 60px;
-            border: 3px solid rgba(0, 255, 200, 0.2);
-            border-top: 3px solid #00ffcc;
-            border-radius: 50%;
-            animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-            margin: 0 auto 20px;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        .loader-text {
-            font-size: 0.8rem;
-            letter-spacing: 4px;
-            color: #00ffcc;
-            animation: pulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 0.5;
-            }
-
-            50% {
-                opacity: 1;
-            }
-        }
-
-        .loader-wrapper.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        /* Premium animated gradient background */
-        .gradient-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .container {
             width: 100%;
-            height: 100%;
-            background: radial-gradient(ellipse at 50% 30%, #0a0a2a, #000000);
-            z-index: -3;
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
         }
 
-        .gradient-bg::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(90deg, rgba(0, 255, 200, 0.02) 0px, rgba(0, 255, 200, 0.02) 1px, transparent 1px, transparent 80px);
-            pointer-events: none;
-        }
-
-        /* Floating particles animation */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+        section {
+            position: relative;
+            padding: 70px 0;
             overflow: hidden;
-            pointer-events: none;
+            animation: fadeSection 1s ease;
         }
 
-        .particle {
+        /* =========================
+   GRID BACKGROUND
+========================= */
+
+        .grid-bg::before {
+            content: "";
             position: absolute;
-            background: rgba(0, 255, 200, 0.3);
-            border-radius: 50%;
-            animation: floatParticle 12s infinite ease-in-out;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 160px 160px;
+            z-index: 0;
         }
 
-        @keyframes floatParticle {
-
-            0%,
-            100% {
-                transform: translateY(0) translateX(0);
-                opacity: 0;
-            }
-
-            50% {
-                opacity: 0.5;
-            }
-
-            100% {
-                transform: translateY(-100vh) translateX(50px);
-                opacity: 0;
-            }
+        .grid-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 4px 4px;
+            opacity: .15;
+            z-index: 0;
         }
 
-        /* Main container - responsive padding */
-        .main-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 5rem;
-        }
+        /* =========================
+   TOPBAR
+========================= */
 
-        @media (max-width: 1200px) {
-            .main-container {
-                padding: 0 3rem;
-            }
-        }
-
-        @media (max-width: 900px) {
-            .main-container {
-                padding: 0 1.5rem;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .main-container {
-                padding: 0 1rem;
-            }
-        }
-
-        /* Navigation - responsive with animation */
-        .nav-avant {
+        .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 0;
-            margin-bottom: 2rem;
+            margin-bottom: 40px;
             position: relative;
-            flex-wrap: wrap;
-            gap: 1rem;
-            animation: slideDown 0.8s ease-out;
+            z-index: 2;
         }
 
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .nav-brand {
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 3px;
-            color: rgba(255, 255, 255, 0.9);
-            border-right: 2px solid #00ffcc;
-            padding-right: 1rem;
-            transition: all 0.3s;
-        }
-
-        .nav-brand:hover {
-            letter-spacing: 5px;
-            color: #00ffcc;
-        }
-
-        @media (max-width: 600px) {
-            .nav-brand {
-                font-size: 0.9rem;
-                letter-spacing: 2px;
-            }
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            font-size: 0.85rem;
-            font-weight: 400;
-            letter-spacing: 1px;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 600px) {
-            .nav-links {
-                gap: 0.8rem;
-                font-size: 0.7rem;
-            }
-        }
-
-        .nav-link {
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover {
-            color: #00ffcc;
-            letter-spacing: 2px;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #00ffcc;
-            transition: width 0.3s;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section - with staggered animations */
-        .hero-avant {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 3rem;
-            margin-bottom: 4rem;
-            align-items: center;
-        }
-
-        @media (max-width: 900px) {
-            .hero-avant {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
-            }
-
-            .hero-stats {
-                justify-content: center;
-            }
-        }
-
-        .hero-meta {
-            font-size: 0.7rem;
-            letter-spacing: 6px;
-            color: #00ffcc;
-            margin-bottom: 1.5rem;
+        .small-text {
+            font-size: 12px;
             text-transform: uppercase;
-            animation: fadeInLeft 0.8s ease-out 0.2s both;
+            letter-spacing: 1px;
+            color: #bdbdbd;
         }
 
-        .hero-left h1 {
-            font-size: 5rem;
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -0.02em;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #FFFFFF, #00ffcc, #ff6b9d);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            animation: fadeInUp 0.8s ease-out 0.3s both;
-        }
-
-        .hero-left h2 {
-            font-size: 1.2rem;
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 1.5rem;
-            line-height: 1.4;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease-out 0.5s both;
-        }
-
-        .stat-item {
-            transition: all 0.3s;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-item h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #00ffcc;
-            transition: all 0.3s;
-        }
-
-        .stat-item:hover h3 {
-            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
-        }
-
-        /* Profile image - with morph animation */
-        .profile-avant {
-            width: 280px;
-            height: 280px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, #1a1a3a, #0a0a1a);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #00ffcc;
-            animation: morphShape 8s infinite ease-in-out, scaleIn 0.8s ease-out 0.6s both;
-            transition: all 0.3s;
-        }
-
-        @keyframes morphShape {
-
-            0%,
-            100% {
-                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            }
-
-            50% {
-                border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%;
-            }
-        }
-
-        .profile-avant:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 40px rgba(0, 255, 200, 0.3);
-        }
-
-        .profile-initial {
-            font-size: 5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff, #00ffcc);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        /* About Section */
-        .about-avant {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border-radius: 1.5rem;
-            padding: 1.8rem;
-            margin: 2rem 0;
-            border: 1px solid rgba(0, 255, 200, 0.2);
-            transition: all 0.4s;
+        .contact-btn {
+            border: 1px solid #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .4s ease;
             position: relative;
             overflow: hidden;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .about-avant.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .about-avant::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 255, 200, 0.05), transparent);
-            animation: rotateGlow 20s linear infinite;
-        }
-
-        @keyframes rotateGlow {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .about-avant>* {
-            position: relative;
             z-index: 1;
         }
 
-        /* Expertise Cards - with hover animations */
-        .expertise-avant {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        @media (max-width: 700px) {
-            .expertise-avant {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-        }
-
-        .card-avant {
-            background: linear-gradient(145deg, rgba(20, 20, 40, 0.6), rgba(0, 0, 0, 0.6));
-            border-radius: 1.2rem;
-            padding: 1.5rem;
-            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            border-bottom: 2px solid #00ffcc;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease, all 0.4s;
-        }
-
-        .card-avant.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .card-avant::after {
-            content: '';
+        .contact-btn::before {
+            content: "";
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 200, 0.1), transparent);
-            transition: left 0.5s;
+            inset: 0;
+            background: #fff;
+            transform: translateX(-100%);
+            transition: .4s ease;
+            z-index: -1;
         }
 
-        .card-avant:hover::after {
-            left: 100%;
+        .contact-btn:hover::before {
+            transform: translateX(0);
         }
 
-        .card-avant:hover {
-            transform: translateY(-8px) scale(1.02);
-            border-bottom-color: #ff6b9d;
+        .contact-btn:hover {
+            color: #000;
         }
 
-        .card-avant i {
-            transition: transform 0.3s;
+        /* =========================
+   HERO
+========================= */
+
+        .hero-title {
+            font-size: 170px;
+            line-height: .9;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -8px;
+            margin-bottom: 50px;
+            transition: .4s ease;
         }
 
-        .card-avant:hover i {
-            transform: scale(1.1);
+        /* =========================
+   HERO INFO
+========================= */
+
+        .hero-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
         }
 
-        /* Skills Marquee - continuous animation */
-        .skills-marquee {
-            margin: 2rem 0;
-            overflow: hidden;
-            white-space: nowrap;
-            padding: 1rem 0;
-            border-top: 1px solid rgba(0, 255, 200, 0.2);
-            border-bottom: 1px solid rgba(0, 255, 200, 0.2);
-        }
-
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 20s linear infinite;
-        }
-
-        .marquee-content span {
-            display: inline-block;
-            margin: 0 1rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            color: rgba(255, 255, 255, 0.8);
-            transition: all 0.3s;
-        }
-
-        .marquee-content span:hover {
-            color: #00ffcc;
-            transform: scale(1.05);
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        /* Methodology Section - stagger animation */
-        .method-avant {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            margin: 2.5rem 0;
-        }
-
-        .hex-item {
-            background: linear-gradient(135deg, rgba(0, 255, 200, 0.1), rgba(0, 0, 0, 0.5));
-            padding: 1.2rem;
-            border-radius: 1.5rem;
+        .info-box {
             text-align: center;
-            min-width: 160px;
-            transition: all 0.3s;
-            cursor: pointer;
-            flex: 1;
-            opacity: 0;
-            transform: translateY(30px);
+            transition: .4s ease;
         }
 
-        .hex-item.visible {
-            animation: scaleIn 0.5s ease forwards;
+        .info-box:hover {
+            transform: translateY(-8px);
         }
 
-        .hex-item:hover {
-            transform: rotate(2deg) scale(1.05);
-            background: linear-gradient(135deg, rgba(0, 255, 200, 0.2), rgba(0, 0, 0, 0.6));
-        }
-
-        .hex-item i {
-            transition: transform 0.3s;
-        }
-
-        .hex-item:hover i {
-            transform: rotate(360deg);
-        }
-
-        /* Metrics Dashboard - with counter animation */
-        .metrics-dashboard {
-            display: flex;
-            gap: 1px;
-            background: linear-gradient(90deg, #00ffcc, #ff6b9d);
-            border-radius: 1rem;
-            overflow: hidden;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-
-        .metric-card {
-            flex: 1;
-            background: rgba(0, 0, 0, 0.8);
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s;
-            min-width: 130px;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .metric-card.visible {
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        .metric-card:hover {
-            background: rgba(0, 255, 200, 0.1);
-            transform: translateY(-5px);
-        }
-
-        .metric-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #00ffcc;
-            transition: all 0.3s;
-        }
-
-        .metric-card:hover .metric-number {
-            text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
-        }
-
-        /* Scroll to top button */
-        .scroll-top {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 45px;
-            height: 45px;
-            background: rgba(0, 255, 200, 0.2);
-            border: 1px solid #00ffcc;
+        .info-icon {
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
+            margin: 0 auto 18px;
+            border: 1px solid rgba(255, 255, 255, .15);
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            opacity: 0;
-            transition: all 0.3s;
-            z-index: 100;
+            background: rgba(255, 255, 255, .03);
+            transition: .4s ease;
+            animation: floating 4s ease-in-out infinite;
         }
 
-        .scroll-top.visible {
-            opacity: 1;
-            animation: bounce 0.5s ease;
+        .info-box:hover .info-icon {
+            border-color: #fff;
+            background: rgba(255, 255, 255, .08);
         }
 
-        @keyframes bounce {
+        .info-icon i {
+            font-size: 18px;
+            color: #fff;
+        }
 
-            0%,
-            100% {
-                transform: scale(1);
+        .info-box h6 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .info-box p {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+   HERO IMAGE
+========================= */
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, .5),
+                    transparent 40%);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform .6s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* =========================
+   SECTION LABEL
+========================= */
+
+        .section-label {
+            text-align: center;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        /* =========================
+   APPROACH
+========================= */
+
+        .approach-title {
+            text-align: center;
+            font-size: 72px;
+            line-height: .95;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            max-width: 1000px;
+            margin: 0 auto 25px;
+        }
+
+        .approach-subtitle {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto 70px;
+            color: #888;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* =========================
+   CARDS
+========================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            border: 1px solid rgba(255, 255, 255, .1);
+            padding: 45px 30px;
+            background: rgba(255, 255, 255, .02);
+            transition: .4s ease;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, .25);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, .08);
+        }
+
+        /* IMAGE GROUP */
+
+        .card-images {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-images img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #000;
+            margin-left: -12px;
+            transition: .4s ease;
+        }
+
+        .card-images img:first-child {
+            margin-left: 0;
+        }
+
+        .card:hover .card-images img {
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #999;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* =========================
+   BRAND SLIDER
+========================= */
+
+        .brands-slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .brands-track {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            animation: brandScroll 18s linear infinite;
+        }
+
+        .brand-box {
+            min-width: 220px;
+            height: 120px;
+            border: 1px solid rgba(255, 255, 255, .1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+            background: rgba(255, 255, 255, .02);
+            border-radius: 6px;
+            flex-shrink: 0;
+            transition: .4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-box:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, .4);
+            background: rgba(255, 255, 255, .06);
+        }
+
+        @keyframes brandScroll {
+
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+
+        }
+
+        .brands-slider:hover .brands-track {
+            animation-play-state: paused;
+        }
+
+        /* =========================
+   PORTFOLIO
+========================= */
+
+        .portfolio-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .portfolio-title {
+            font-size: 95px;
+            line-height: .9;
+            font-weight: 900;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+        }
+
+        .portfolio-text {
+            max-width: 320px;
+            color: #aaa;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        .portfolio-card {
+            transition: .4s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .portfolio-card img {
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: .5s ease;
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .portfolio-card.large {
+            grid-column: span 2;
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .portfolio-card.large img {
+            height: 420px;
+        }
+
+        .portfolio-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .portfolio-content h4 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-content span {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .arrow {
+            font-size: 28px;
+            font-weight: 300;
+            transition: .3s ease;
+        }
+
+        .portfolio-card:hover .arrow {
+            transform: rotate(45deg);
+        }
+
+        /* =========================
+   KEYFRAMES
+========================= */
+
+        @keyframes floating {
+
+            0% {
+                transform: translateY(0px);
             }
 
             50% {
-                transform: scale(1.1);
+                transform: translateY(-10px);
             }
+
+            100% {
+                transform: translateY(0px);
+            }
+
         }
 
-        .scroll-top:hover {
-            background: rgba(0, 255, 200, 0.4);
-            transform: scale(1.1);
+        @keyframes fadeSection {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
         }
 
-        /* Footer */
-        .footer-avant {
-            margin-top: 3rem;
-            padding: 1.5rem 0;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
+        /* =========================
+   RESPONSIVE
+========================= */
+
+        @media(max-width:991px) {
+
+            .hero-title {
+                font-size: 110px;
+            }
+
+            .approach-title {
+                font-size: 52px;
+            }
+
+            .portfolio-title {
+                font-size: 70px;
+            }
+
+            .cards,
+            .portfolio-grid,
+            .hero-info {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-top {
+                flex-direction: column;
+            }
+
+            .portfolio-card.large {
+                grid-column: unset;
+                max-width: 100%;
+            }
+
         }
 
-        .footer-avant.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        @media(max-width:768px) {
 
-        .footer-links span {
-            transition: all 0.3s;
-            display: inline-block;
-        }
+            .container {
+                padding: 0 20px;
+            }
 
-        .footer-links span:hover {
-            color: #00ffcc;
-            transform: translateX(5px);
+            .hero-title {
+                font-size: 72px;
+                letter-spacing: -2px;
+            }
+
+            .approach-title {
+                font-size: 38px;
+            }
+
+            .portfolio-title {
+                font-size: 48px;
+            }
+
+            .hero-image img {
+                height: 300px;
+            }
+
+            .portfolio-card img,
+            .portfolio-card.large img {
+                height: 260px;
+            }
+
+            .brand-box {
+                min-width: 170px;
+                height: 90px;
+                font-size: 26px;
+            }
+
         }
     </style>
+
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div class="loader-wrapper" id="loader">
-        <div class="loader">
-            <div class="loader-circle"></div>
-            <div class="loader-text">BHARAT · DESIGN</div>
-        </div>
-    </div>
 
-    <div class="gradient-bg"></div>
-    <div class="particles" id="particles"></div>
+    <!-- HERO SECTION -->
 
-    <div class="main-container">
-        <!-- Navigation -->
-        <div class="nav-avant">
-            <div class="nav-brand">◈ BHARAT ◈</div>
-            <div class="nav-links">
-                <span class="nav-link" data-section="hero">STRATEGY</span>
-                <span class="nav-link" data-section="expertise">WORK</span>
-                <span class="nav-link" data-section="method">INSIGHTS</span>
-                <span class="nav-link" data-section="footer">CONNECT →</span>
-            </div>
-        </div>
+    <section class="grid-bg">
 
-        <!-- Hero Section -->
-        <div id="hero" class="hero-section">
-            <div class="hero-avant">
-                <div class="hero-left">
-                    <div class="hero-meta">✦ SENIOR VISUAL DESIGNER ✦</div>
-                    <h1>Bharat</h1>
-                    <h2>Blending creativity, strategy & technology to build visually powerful experiences.</h2>
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <h3 class="countup" data-target="8">0</h3>
-                            <p>YEARS EXP</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3 class="countup" data-target="55">0</h3>
-                            <p>PROJECTS</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>24/7</h3>
-                            <p>CREATIVE</p>
-                        </div>
-                    </div>
+        <div class="container">
+
+            <div class="topbar">
+
+                <div class="small-text">
+                    LOCAL / 222/20
                 </div>
-                <div class="hero-right">
-                    <div class="profile-avant">
-                        <div class="profile-initial">B</div>
-                    </div>
-                </div>
+
+                <a href="#" class="contact-btn">
+                    CONTACT NOW
+                </a>
+
             </div>
+
+            <h1 class="hero-title">
+                GREYO
+            </h1>
+
+            <!-- HERO INFO -->
+
+            <div class="hero-info">
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <h6>Based in Anaheim, BL</h6>
+                    <p>California</p>
+
+                </div>
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+
+                    <h6>Available all around</h6>
+                    <p>Worldwide</p>
+
+                </div>
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+
+                    <h6>Digital Designer</h6>
+                    <p>+ Framer Developer</p>
+
+                </div>
+
+            </div>
+
+            <!-- HERO IMAGE -->
+
+            <div class="hero-image">
+
+                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="">
+
+            </div>
+
         </div>
 
-        <!-- About Section -->
-        <div id="about" class="about-avant">
-            <div style="font-size: 0.7rem; letter-spacing: 3px; color: #00ffcc; margin-bottom: 0.8rem;">// ABOUT //
+    </section>
+
+    <!-- APPROACH SECTION -->
+
+    <section class="grid-bg">
+
+        <div class="container">
+
+            <div class="section-label">
+                // APPROACH
             </div>
-            <p style="line-height: 1.6; font-size: 1rem;">
-                Senior Visual Designer blending creativity, strategy, and technology to build <strong
-                    style="color: #00ffcc;">visually powerful and user-focused experiences</strong>.
-                Specialized in <strong>UI/UX design, Figma workflows, and AI-driven visual creation</strong>, delivering
-                high-impact solutions across branding, web, and digital platforms.
-                Known for strong conceptual thinking, refined aesthetics, and a deep understanding of user behavior.
-                A proactive, detail-oriented professional who thrives in fast-paced environments and consistently
-                delivers <strong style="color: #00ffcc;">trend-forward, performance-driven design outcomes</strong>.
+
+            <h2 class="approach-title">
+                I'M GREYOLA FINN BASED IN CALIFORNIA, USA.
+            </h2>
+
+            <p class="approach-subtitle">
+                I employed responsive design skills to maintain consistency across all devices.
             </p>
+
+            <!-- CARDS -->
+
+            <div class="cards">
+
+                <!-- CARD 1 -->
+
+                <div class="card">
+
+                    <div class="card-images">
+
+                        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg" alt="">
+                        <img src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg" alt="">
+                        <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg" alt="">
+
+                    </div>
+
+                    <h3>DISCOVER ANALYSIS</h3>
+
+                    <p>
+                        Discover opportunities and refine strategies for decisions.
+                    </p>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="card">
+
+                    <div class="card-images">
+
+                        <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg" alt="">
+                        <img src="https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg" alt="">
+                        <img src="https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg" alt="">
+
+                    </div>
+
+                    <h3>DESIGN AND IMPLEMENT</h3>
+
+                    <p>
+                        Design and implement solutions to transform ideas.
+                    </p>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="card">
+
+                    <div class="card-images">
+
+                        <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg" alt="">
+                        <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg" alt="">
+                        <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg" alt="">
+
+                    </div>
+
+                    <h3>DELIVER AND MONITOR</h3>
+
+                    <p>
+                        Ensure efficient execution and performance tracking.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- BRAND SLIDER -->
+
+            <div class="brands-slider">
+
+                <div class="brands-track">
+
+                    <div class="brand-box">Oslo.</div>
+                    <div class="brand-box">Cairo</div>
+                    <div class="brand-box">Manila.</div>
+                    <div class="brand-box">Basel</div>
+                    <div class="brand-box">thom</div>
+
+                    <!-- DUPLICATE -->
+
+                    <div class="brand-box">Oslo.</div>
+                    <div class="brand-box">Cairo</div>
+                    <div class="brand-box">Manila.</div>
+                    <div class="brand-box">Basel</div>
+                    <div class="brand-box">thom</div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <!-- Expertise Cards -->
-        <div id="expertise" class="expertise-avant">
-            <div class="card-avant">
-                <i class="fas fa-mobile-alt"
-                    style="font-size: 1.8rem; color: #00ffcc; margin-bottom: 0.8rem; display: block;"></i>
-                <h3 style="margin-bottom: 0.5rem;">UI/UX Design</h3>
-                <p style="color: rgba(255,255,255,0.7);">End-to-end product design, wireframing, prototyping, user
-                    research & interaction design.</p>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+
+    <section class="grid-bg">
+
+        <div class="container">
+
+            <div class="portfolio-top">
+
+                <h2 class="portfolio-title">
+                    LATEST <br>
+                    PORTFOLIO
+                </h2>
+
+                <p class="portfolio-text">
+                    My creative spirit comes alive in the digital realm. With nimble fingers flying across the device.
+                </p>
+
             </div>
-            <div class="card-avant">
-                <i class="fab fa-figma"
-                    style="font-size: 1.8rem; color: #00ffcc; margin-bottom: 0.8rem; display: block;"></i>
-                <h3>Figma Workflows</h3>
-                <p>Advanced components, auto layout, design systems, team libraries & rapid prototyping.</p>
+
+            <div class="portfolio-grid">
+
+                <div class="portfolio-card">
+
+                    <img src="https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg" alt="">
+
+                    <div class="portfolio-content">
+
+                        <div>
+
+                            <h4>Seventy Seven</h4>
+                            <span>Portfolio</span>
+
+                        </div>
+
+                        <div class="arrow">
+                            +
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="portfolio-card">
+
+                    <img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg" alt="">
+
+                    <div class="portfolio-content">
+
+                        <div>
+
+                            <h4>Scrambler</h4>
+                            <span>Photography</span>
+
+                        </div>
+
+                        <div class="arrow">
+                            +
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="portfolio-card large">
+
+                    <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="">
+
+                    <div class="portfolio-content">
+
+                        <div>
+
+                            <h4>Zudio Garage®</h4>
+                            <span>Branding</span>
+
+                        </div>
+
+                        <div class="arrow">
+                            +
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
-            <div class="card-avant">
-                <i class="fas fa-robot"
-                    style="font-size: 1.8rem; color: #00ffcc; margin-bottom: 0.8rem; display: block;"></i>
-                <h3>AI-Driven Creation</h3>
-                <p>Generative AI tools, prompt engineering, AI asset generation & creative acceleration.</p>
-            </div>
-            <div class="card-avant">
-                <i class="fas fa-globe"
-                    style="font-size: 1.8rem; color: #00ffcc; margin-bottom: 0.8rem; display: block;"></i>
-                <h3>Branding & Digital</h3>
-                <p>Visual identity, brand systems, web design, marketing assets & cross-platform storytelling.</p>
-            </div>
+
         </div>
 
-        <!-- Top Skills Marquee -->
-        <div class="skills-marquee">
-            <div class="marquee-content">
-                <span><i class="fas fa-star"></i> VISUAL DESIGN</span>
-                <span><i class="fas fa-star"></i> ADOBE PHOTOSHOP</span>
-                <span><i class="fas fa-star"></i> ADOBE ILLUSTRATOR</span>
-                <span><i class="fas fa-star"></i> LEADERSHIP</span>
-                <span><i class="fas fa-star"></i> FIGMA (SOFTWARE)</span>
-                <span><i class="fas fa-star"></i> UI/UX DESIGN</span>
-                <span><i class="fas fa-star"></i> PROTOTYPING</span>
-                <span><i class="fas fa-star"></i> DESIGN SYSTEMS</span>
-            </div>
-            <div class="marquee-content">
-                <span><i class="fas fa-star"></i> VISUAL DESIGN</span>
-                <span><i class="fas fa-star"></i> ADOBE PHOTOSHOP</span>
-                <span><i class="fas fa-star"></i> ADOBE ILLUSTRATOR</span>
-                <span><i class="fas fa-star"></i> LEADERSHIP</span>
-                <span><i class="fas fa-star"></i> FIGMA (SOFTWARE)</span>
-                <span><i class="fas fa-star"></i> UI/UX DESIGN</span>
-                <span><i class="fas fa-star"></i> PROTOTYPING</span>
-                <span><i class="fas fa-star"></i> DESIGN SYSTEMS</span>
-            </div>
-        </div>
+    </section>
 
-        <!-- Methodology Section -->
-        <div id="method" class="method-avant">
-            <div class="hex-item">
-                <i class="fas fa-brain" style="font-size: 1.8rem; color: #00ffcc;"></i>
-                <h4 style="margin-top: 0.6rem;">Conceptual</h4>
-                <small>Strategic narrative</small>
-            </div>
-            <div class="hex-item">
-                <i class="fas fa-palette" style="font-size: 1.8rem; color: #00ffcc;"></i>
-                <h4>Refined</h4>
-                <small>Meticulous craft</small>
-            </div>
-            <div class="hex-item">
-                <i class="fas fa-chart-line" style="font-size: 1.8rem; color: #00ffcc;"></i>
-                <h4>User Behavior</h4>
-                <small>Data empathy</small>
-            </div>
-            <div class="hex-item">
-                <i class="fas fa-rocket" style="font-size: 1.8rem; color: #00ffcc;"></i>
-                <h4>Fast-Paced</h4>
-                <small>Agile delivery</small>
-            </div>
-        </div>
-
-        <!-- Metrics Dashboard -->
-        <div class="metrics-dashboard">
-            <div class="metric-card">
-                <div class="metric-number" data-target="98">0</div>
-                <div>Client Satisfaction</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-number" data-target="50">0</div>
-                <div>Brands Impacted</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-number" data-target="12">0</div>
-                <div>AI Tools Mastered</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-number">24/7</div>
-                <div>Creative Agility</div>
-            </div>
-        </div>
-
-        <!-- Performance Highlight -->
-        <div class="performance-highlight"
-            style="text-align: center; margin: 1.5rem 0; padding: 1.2rem; background: linear-gradient(95deg, rgba(0,255,200,0.05), rgba(0,0,0,0.3)); border-radius: 1.5rem;">
-            <i class="fas fa-crown" style="font-size: 1.5rem; color: #00ffcc; animation: pulse 2s infinite;"></i>
-            <p style="margin-top: 0.5rem;">✦ Delivering <strong style="color: #00ffcc;">trend-forward,
-                    performance-driven design outcomes</strong> across all platforms ✦</p>
-        </div>
-
-        <!-- Footer -->
-        <div id="footer" class="footer-avant">
-            <div class="footer-links"
-                style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                <span onclick="window.open('https://linkedin.com', '_blank')"><i class="fab fa-linkedin"></i>
-                    linkedin.com/in/bharat</span>
-                <span onclick="window.open('https://dribbble.com', '_blank')"><i class="fab fa-dribbble"></i>
-                    dribbble.com/bharat</span>
-                <span onclick="location.href='mailto:bharat@design.studio'"><i class="fas fa-envelope"></i>
-                    bharat@design.studio</span>
-            </div>
-            <p style="font-size: 0.75rem;">© 2026 Bharat — Senior Visual Designer · UI/UX · AI-Driven Creativity ·
-                Future-First Design</p>
-        </div>
-    </div>
-
-    <!-- Scroll to Top Button -->
-    <div class="scroll-top" id="scrollTop">
-        <i class="fas fa-arrow-up"></i>
-    </div>
-
-    <script>
-        // Hide loader after page load
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-            }, 1500);
-        });
-
-        // Create floating particles
-        const particleCount = window.innerWidth < 768 ? 20 : 50;
-        for (let i = 0; i < particleCount; i++) {
-            let particle = document.createElement('div');
-            particle.classList.add('particle');
-            particle.style.width = Math.random() * 3 + 1 + 'px';
-            particle.style.height = particle.style.width;
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.bottom = '-10px';
-            particle.style.animationDelay = Math.random() * 10 + 's';
-            particle.style.animationDuration = Math.random() * 8 + 6 + 's';
-            particle.style.opacity = Math.random() * 0.4;
-            document.getElementById('particles').appendChild(particle);
-        }
-
-        // Navigation functionality
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', function () {
-                const sectionId = this.getAttribute('data-section');
-                let targetElement;
-
-                switch (sectionId) {
-                    case 'hero':
-                        targetElement = document.getElementById('hero');
-                        break;
-                    case 'expertise':
-                        targetElement = document.getElementById('expertise');
-                        break;
-                    case 'method':
-                        targetElement = document.getElementById('method');
-                        break;
-                    case 'footer':
-                        targetElement = document.getElementById('footer');
-                        break;
-                    default:
-                        targetElement = document.getElementById('hero');
-                }
-
-                if (targetElement) {
-                    const offset = 80;
-                    const elementPosition = targetElement.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Scroll to Top functionality
-        const scrollTopBtn = document.getElementById('scrollTop');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Intersection Observer for scroll animations
-        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe all elements with animations
-        document.querySelectorAll('.about-avant, .card-avant, .hex-item, .metric-card, .footer-avant').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Counter animation for stats
-        const counters = document.querySelectorAll('.countup, .metric-number[data-target]');
-
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.getAttribute('data-target'));
-                    let current = 0;
-                    const increment = target / 50;
-                    const updateCounter = () => {
-                        current += increment;
-                        if (current < target) {
-                            el.innerText = Math.floor(current);
-                            requestAnimationFrame(updateCounter);
-                        } else {
-                            el.innerText = target;
-                        }
-                    };
-                    updateCounter();
-                    counterObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        counters.forEach(counter => counterObserver.observe(counter));
-    </script>
 </body>
 
 </html>
